@@ -1,0 +1,4 @@
+project_id = "coleen-joao-wedding"
+
+[functions.submit-rsvp]
+verify_jwt = false

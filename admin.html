@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fffdf7">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Wedding Admin — Coleen &amp; Joao</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+    <script type="module" src="js/admin.js"></script>
+  </head>
+  <body class="admin-page">
+    <header class="admin-header">
+      <a class="brand" href="/">
+        <span class="brand-monogram">C<span>&amp;</span>J</span>
+        <span class="brand-caption">Coleen &amp; Joao</span>
+      </a>
+      <a class="admin-back-link" href="/">← Back to invitation</a>
+    </header>
+
+    <main class="admin-main">
+      <section class="admin-login-card" id="login-panel" aria-labelledby="login-title">
+        <p class="eyebrow">Private access</p>
+        <h1 id="login-title">Welcome <em>back.</em></h1>
+        <p class="admin-intro">Sign in to manage Coleen &amp; Joao’s wedding responses.</p>
+        <form id="login-form">
+          <label class="field-label" for="admin-email">Email address</label>
+          <input id="admin-email" name="email" type="email" autocomplete="username" required>
+          <label class="field-label" for="admin-password">Password</label>
+          <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+          <button class="button button--primary admin-login-button" type="submit" id="login-button">Sign in</button>
+          <p class="admin-message" id="login-message" role="status" aria-live="polite"></p>
+        </form>
+        <p class="admin-setup-note">Admin accounts must be created in Supabase and assigned the <code>wedding_admin</code> app metadata role.</p>
+      </section>
+
+      <section class="dashboard" id="dashboard-panel" hidden aria-labelledby="dashboard-title">
+        <div class="dashboard-heading">
+          <div>
+            <p class="eyebrow">Coleen &amp; Joao</p>
+            <h1 id="dashboard-title">Guest <em>responses.</em></h1>
+            <p class="admin-intro">A private overview of the people celebrating with you.</p>
+          </div>
+          <button class="button button--outline" id="sign-out" type="button">Sign out</button>
+        </div>
+
+        <div class="dashboard-alert" id="dashboard-message" role="status" aria-live="polite"></div>
+
+        <section class="stats-grid" aria-label="RSVP statistics">
+          <article class="stat-card stat-card--invited">
+            <p>Total invited guests</p>
+            <strong id="stat-invited">—</strong>
+            <span id="invited-note">Set your expected invitation count below</span>
+          </article>
+          <article class="stat-card">
+            <p>Confirmed responses</p>
+            <strong id="stat-confirmed">0</strong>
+            <span>Invitations marked attending</span>
+          </article>
+          <article class="stat-card">
+            <p>Declined responses</p>
+            <strong id="stat-declined">0</strong>
+            <span>Invitations marked unable to attend</span>
+          </article>
+          <article class="stat-card">
+            <p>Pending responses</p>
+            <strong id="stat-pending">—</strong>
+            <span>Estimated from the invitation count</span>
+          </article>
+          <article class="stat-card">
+            <p>Expected attendees</p>
+            <strong id="stat-attendees">0</strong>
+            <span>People included in attending RSVPs</span>
+          </article>
+        </section>
+
+        <section class="invitation-count-panel" aria-labelledby="invitation-count-title">
+          <div>
+            <h2 id="invitation-count-title">Invitation count</h2>
+            <p>Enter how many separate invitations you plan to send. Pending responses are estimated by subtracting submitted RSVP forms.</p>
+          </div>
+          <form id="invitation-count-form">
+            <label class="visually-hidden" for="total-invited">Expected number of invitations</label>
+            <input id="total-invited" name="total_invited_guests" type="number" min="0" max="10000" placeholder="e.g. 120">
+            <button class="button button--primary" type="submit" id="save-invitation-count">Save count</button>
+          </form>
+        </section>
+
+        <section class="guest-management" aria-labelledby="guest-table-title">
+          <div class="table-heading">
+            <div>
+              <p class="eyebrow">Your celebration</p>
+              <h2 id="guest-table-title">RSVP <em>guestbook.</em></h2>
+            </div>
+            <button class="button button--outline" id="export-csv" type="button">Export CSV <span aria-hidden="true">↓</span></button>
+          </div>
+
+          <div class="table-controls">
+            <label class="search-control">
+              <span class="visually-hidden">Search guest names and messages</span>
+              <input id="guest-search" type="search" placeholder="Search guests or messages…">
+            </label>
+            <label class="filter-control">
+              <span class="visually-hidden">Filter by RSVP status</span>
+              <select id="status-filter">
+                <option value="all">All responses</option>
+                <option value="attending">Attending</option>
+                <option value="declined">Declined</option>
+              </select>
+            </label>
+            <button class="button button--outline refresh-button" id="refresh-rsvps" type="button">Refresh</button>
+          </div>
+
+          <div class="table-scroll">
+            <table class="guest-table">
+              <thead>
+                <tr>
+                  <th scope="col">Guest name</th>
+                  <th scope="col">RSVP status</th>
+                  <th scope="col">People</th>
+                  <th scope="col">Message</th>
+                  <th scope="col">Submitted</th>
+                  <th scope="col"><span class="visually-hidden">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="guest-table-body"></tbody>
+            </table>
+            <p class="table-empty" id="table-empty" hidden>No responses yet. They’ll appear here after a guest submits the invitation form.</p>
+          </div>
+          <p class="table-footnote">The RSVP form is currently open to anyone with the link. Add an invite list or individual invitation codes before using invitation-only validation.</p>
+        </section>
+      </section>
+    </main>
+
+    <dialog class="edit-dialog" id="edit-dialog" aria-labelledby="edit-dialog-title">
+      <form id="edit-form" method="dialog">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">Update response</p>
+            <h2 id="edit-dialog-title">Edit <em>RSVP.</em></h2>
+          </div>
+          <button class="dialog-close" id="edit-cancel-x" type="button" aria-label="Close edit form">×</button>
+        </div>
+        <label class="field-label" for="edit-name">Guest name</label>
+        <input id="edit-name" name="guest_name" type="text" maxlength="120" required>
+        <label class="field-label" for="edit-status">Attendance</label>
+        <select id="edit-status" name="attendance_status" required>
+          <option value="attending">Attending</option>
+          <option value="declined">Declined</option>
+        </select>
+        <label class="field-label" for="edit-guests">Number of people</label>
+        <input id="edit-guests" name="number_of_guests" type="number" min="0" max="50" required>
+        <label class="field-label" for="edit-message">Message</label>
+        <textarea id="edit-message" name="guest_message" rows="4" maxlength="1000"></textarea>
+        <p class="admin-message" id="edit-message-status" role="status" aria-live="polite"></p>
+        <div class="dialog-actions">
+          <button class="button button--outline" id="edit-cancel" type="button">Cancel</button>
+          <button class="button button--primary" type="submit" id="edit-save">Save changes</button>
+        </div>
+      </form>
+    </dialog>
+
+    <footer class="admin-footer">
+      <p>Private wedding dashboard · Coleen &amp; Joao · November 17, 2027</p>
+    </footer>
+  </body>
+</html>

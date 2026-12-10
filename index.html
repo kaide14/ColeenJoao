@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en" class="envelope-locked">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fffdf7">
+    <meta name="description" content="A little invitation to celebrate the wedding of Coleen and Joao on November 17, 2027.">
+    <title>Coleen &amp; Joao — Wedding Invitation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=23">
+    <script type="module" src="js/main.js?v=19"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <main id="main" tabindex="-1">
+      <section class="opening-scene" id="opening-scene" aria-labelledby="opening-title">
+        <div class="opening-sticky">
+          <div class="opening-envelope">
+            <div class="envelope-back"></div>
+            <div class="envelope-art-stage">
+              <img class="envelope-art" src="assets/envelope-top-overlay.png" alt="">
+              <button class="envelope-seal" id="open-envelope" type="button" aria-label="Open the invitation" aria-expanded="false" aria-controls="opening-letter">
+                <span class="seal-monogram"><span>C</span><i>♡</i><span>J</span></span>
+              </button>
+            </div>
+            <div class="envelope-letter" id="opening-letter">
+              <p class="eyebrow">The wedding of</p>
+              <h1 id="opening-title" class="envelope-names">
+                <span class="envelope-name">Coleen</span>
+                <span class="envelope-and">AND</span>
+                <span class="envelope-name">Joao</span>
+              </h1>
+              <p class="envelope-date" data-wedding-date>November 17, 2027</p>
+            </div>
+            <div class="envelope-front"></div>
+            <div class="envelope-flap"></div>
+          </div>
+          <p class="opening-scroll-hint"><span class="scroll-hint-line"></span> Tap the seal to open</p>
+        </div>
+      </section>
+
+      <section class="music-section" id="home" aria-labelledby="music-title">
+        <div class="vinyl-stage reveal">
+          <button class="vinyl-disc" id="music-toggle" type="button" aria-label="Play This I Promise You" aria-pressed="false">
+            <span class="vinyl-surface" aria-hidden="true">
+              <span class="vinyl-label">
+              </span>
+              <span class="vinyl-spindle"></span>
+            </span>
+          </button>
+          <span class="vinyl-arm" aria-hidden="true"></span>
+        </div>
+        <div class="music-copy reveal">
+          <p class="eyebrow"><span class="eyebrow-line"></span> Our song</p>
+          <h1 id="music-title">This I Promise You</h1>
+          <p class="music-artist">*NSYNC</p>
+          <div class="track-progress">
+            <label class="visually-hidden" for="song-progress">Song progress</label>
+            <input id="song-progress" class="range-control" type="range" min="0" max="0" value="0" step="1" disabled>
+            <span class="track-time"><span id="song-current-time">0:00</span> / <span id="song-duration">0:00</span></span>
+          </div>
+          <div class="player-controls">
+            <button class="play-button" id="music-play" type="button" aria-label="Play This I Promise You" aria-pressed="false">
+              <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.8v12.4L18 12 8 5.8Z" fill="currentColor"/></svg>
+              <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM15 5h4v14h-4z" fill="currentColor"/></svg>
+            </button>
+            <p class="music-status" id="music-status" aria-live="polite"></p>
+            <label class="volume-control">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Zm12.5-2.5a6 6 0 0 1 0 9m2.5-11.5a9.5 9.5 0 0 1 0 14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/></svg>
+              <span class="visually-hidden">Volume</span>
+              <input id="song-volume" class="range-control" type="range" min="0" max="1" value=".7" step=".01" aria-label="Volume">
+            </label>
+          </div>
+        </div>
+        <audio id="wedding-song" src="assets/audio/this-i-promise-you.mp3" preload="none"></audio>
+      </section>
+
+      <section class="countdown-band" id="countdown" aria-label="Countdown to the wedding">
+        <div class="countdown-inner reveal">
+          <p class="eyebrow">Counting down to our day</p>
+          <div class="countdown" aria-live="off">
+            <div class="countdown-unit"><span id="countdown-days">—</span><small>Days</small></div>
+            <span class="countdown-colon" aria-hidden="true">:</span>
+            <div class="countdown-unit"><span id="countdown-hours">—</span><small>Hours</small></div>
+            <span class="countdown-colon" aria-hidden="true">:</span>
+            <div class="countdown-unit"><span id="countdown-minutes">—</span><small>Minutes</small></div>
+            <span class="countdown-colon countdown-colon--seconds" aria-hidden="true">:</span>
+            <div class="countdown-unit countdown-unit--seconds"><span id="countdown-seconds">—</span><small>Seconds</small></div>
+          </div>
+          <p class="countdown-caption" id="countdown-caption">Until we say “I do”</p>
+        </div>
+      </section>
+
+      <section class="story-section section-shell section-pad" id="story" aria-labelledby="story-title">
+        <div class="section-heading reveal">
+          <h2 id="story-title">Our story, <em>still unfolding.</em></h2>
+        </div>
+        <div class="story-grid">
+          <figure class="story-photo reveal">
+            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="A couple sharing a quiet moment together, temporary stock photograph" loading="lazy">
+          </figure>
+          <div class="story-copy reveal">
+            <h3>How we met</h3>
+            <p class="story-quote">“Every love story is made of little moments. We can’t wait to celebrate the ones still ahead, surrounded by the people we love.”</p>
+          </div>
+        </div>
+        <div class="story-moments">
+          <h3 class="story-moments-title reveal">Moments</h3>
+          <div class="story-moments-grid">
+            <figure class="story-moment reveal"><img src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&amp;fit=crop&amp;w=640&amp;q=85" alt="A couple sharing a joyful moment, temporary stock photograph" loading="lazy"></figure>
+            <figure class="story-moment reveal"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=640&amp;q=85" alt="A romantic wedding celebration, temporary stock photograph" loading="lazy"></figure>
+            <figure class="story-moment reveal"><img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&amp;fit=crop&amp;w=640&amp;q=85" alt="A couple celebrating together, temporary stock photograph" loading="lazy"></figure>
+            <figure class="story-moment reveal"><img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&amp;fit=crop&amp;w=640&amp;q=85" alt="A couple sharing a joyful wedding celebration, temporary stock photograph" loading="lazy"></figure>
+            <figure class="story-moment reveal"><img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&amp;fit=crop&amp;w=640&amp;q=85" alt="A romantic wedding detail, temporary stock photograph" loading="lazy"></figure>
+            <figure class="story-moment reveal"><img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&amp;fit=crop&amp;w=640&amp;q=85" alt="A couple enjoying time together outdoors, temporary stock photograph" loading="lazy"></figure>
+            <figure class="story-moment reveal"><img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&amp;fit=crop&amp;w=640&amp;q=85" alt="A wedding bouquet and celebration details, temporary stock photograph" loading="lazy"></figure>
+            <figure class="story-moment reveal"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&amp;fit=crop&amp;w=640&amp;q=85" alt="A couple sharing a quiet moment together, temporary stock photograph" loading="lazy"></figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="details-section section-pad" id="details" aria-labelledby="details-title">
+        <div class="section-shell">
+          <div class="section-heading section-heading--center reveal">
+            <p class="eyebrow">Save the date</p>
+            <h2 id="details-title">The day we say <em>“I do.”</em></h2>
+            <p class="section-lead">We’re looking forward to sharing this day with you. The finer details will be added soon.</p>
+          </div>
+          <div class="details-date-card reveal">
+            <span class="details-date-flower" aria-hidden="true">✳</span>
+            <p class="eyebrow">Our wedding day</p>
+            <p class="details-date" data-wedding-date>November 17, 2027</p>
+            <p class="details-day">Wednesday</p>
+          </div>
+          <div class="venue-grid">
+            <article class="venue-card reveal">
+              <span class="venue-number">01</span>
+              <p class="eyebrow">The ceremony</p>
+              <h3 data-ceremony-venue>Venue to be announced</h3>
+              <p class="venue-time" data-ceremony-time>Time to be announced</p>
+              <p class="venue-address" data-ceremony-address>Address to be announced</p>
+              <a class="text-link venue-map" data-ceremony-map hidden target="_blank" rel="noreferrer">Get directions <span aria-hidden="true">↗</span></a>
+            </article>
+            <article class="venue-card reveal">
+              <span class="venue-number">02</span>
+              <p class="eyebrow">The reception</p>
+              <h3 data-reception-venue>Venue to be announced</h3>
+              <p class="venue-time" data-reception-time>Time to be announced</p>
+              <p class="venue-address" data-reception-address>Address to be announced</p>
+              <a class="text-link venue-map" data-reception-map hidden target="_blank" rel="noreferrer">Get directions <span aria-hidden="true">↗</span></a>
+            </article>
+          </div>
+          <p class="details-note reveal">Times and locations are placeholders and will be updated once confirmed.</p>
+        </div>
+      </section>
+
+      <section class="entourage-section section-pad" id="entourage" aria-labelledby="entourage-title">
+        <div class="section-heading section-heading--center reveal">
+          <p class="eyebrow">Surrounded by love</p>
+          <h2 id="entourage-title">Our dear <em>entourage.</em></h2>
+          <p class="section-lead">The people who will stand beside us on this special day.</p>
+        </div>
+        <p class="editable-note reveal">Sample names below are placeholders — replace them with your chosen entourage.</p>
+        <div class="entourage-grid">
+          <article class="entourage-card reveal"><p class="eyebrow">Parents of the bride</p><p>Sample Name &amp; Sample Name</p></article>
+          <article class="entourage-card reveal"><p class="eyebrow">Parents of the groom</p><p>Sample Name &amp; Sample Name</p></article>
+          <article class="entourage-card reveal"><p class="eyebrow">Maid of honor</p><p>Sample Name</p></article>
+          <article class="entourage-card reveal"><p class="eyebrow">Best man</p><p>Sample Name</p></article>
+          <article class="entourage-card reveal"><p class="eyebrow">Bridesmaids</p><p>Sample Name · Sample Name · Sample Name</p></article>
+          <article class="entourage-card reveal"><p class="eyebrow">Groomsmen</p><p>Sample Name · Sample Name · Sample Name</p></article>
+          <article class="entourage-card reveal"><p class="eyebrow">Principal sponsors</p><p>Names to be announced</p></article>
+          <article class="entourage-card reveal"><p class="eyebrow">Flower girls &amp; ring bearer</p><p>Names to be announced</p></article>
+        </div>
+      </section>
+
+      <section class="dress-code-section section-pad" id="dress-code" aria-labelledby="dress-code-title">
+        <div class="section-shell">
+          <div class="section-heading section-heading--center reveal">
+            <p class="eyebrow">Attire &amp; palette</p>
+            <h2 id="dress-code-title">Dress code &amp; <em>color palette.</em></h2>
+            <p class="section-lead">Formal attire in the blue, ivory, and slate tones of our wedding palette.</p>
+          </div>
+          <figure class="dress-code-art reveal">
+            <img src="assets/dress-code-palette.png" alt="Dress code examples with blue suits, silver and baby-blue gowns, and six coordinating color swatches." width="1365" height="768" loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </section>
+
+      <section class="rsvp-section section-pad" id="rsvp" aria-labelledby="rsvp-title">
+        <div class="section-shell rsvp-layout">
+          <div class="rsvp-copy reveal">
+            <p class="eyebrow">Be our guest</p>
+            <h2 id="rsvp-title">RSVP</h2>
+          </div>
+          <form class="rsvp-form reveal" id="rsvp-form" novalidate>
+            <label class="field-label" for="guest-name">Your full name <span aria-hidden="true">*</span></label>
+            <input id="guest-name" name="guest_name" type="text" autocomplete="name" maxlength="120" required placeholder="Name as it appears on your invitation">
+
+            <label class="field-label" for="attendance-status">Will you be joining us? <span aria-hidden="true">*</span></label>
+            <select id="attendance-status" name="attendance_status" required>
+              <option value="" selected disabled>Please select a response</option>
+              <option value="attending">Joyfully accepts</option>
+              <option value="declined">Regretfully declines</option>
+            </select>
+
+            <label class="field-label" for="number-of-guests">Number of people attending <span aria-hidden="true">*</span></label>
+            <input id="number-of-guests" name="number_of_guests" type="number" min="1" max="50" value="1" required>
+            <span class="field-hint">Including yourself. This will be set to zero if you’re unable to attend.</span>
+
+            <label class="field-label" for="guest-message">A message for the couple <span class="optional">(optional)</span></label>
+            <textarea id="guest-message" name="guest_message" rows="3" maxlength="1000" placeholder="Share a little note…"></textarea>
+
+            <div class="honeypot" aria-hidden="true">
+              <label for="website">Leave this field empty</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <button class="button button--primary form-submit" type="submit" id="rsvp-submit">
+              <span class="submit-label">Send your RSVP</span><span aria-hidden="true">↗</span>
+            </button>
+            <p class="form-status" id="rsvp-status" role="status" aria-live="polite"></p>
+            <p class="form-required-note">Fields marked * are required.</p>
+          </form>
+        </div>
+      </section>
+
+      <section class="closing-section section-pad">
+        <div class="closing-inner reveal">
+          <p class="eyebrow">With all our love</p>
+          <h2>Thank you for being<br>part of our <em>story.</em></h2>
+          <p>We can’t wait to celebrate with you.</p>
+          <p class="closing-names">Coleen <span>&amp;</span> Joao</p>
+          <p class="closing-date" data-wedding-date>November 17, 2027</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="footer-brand" href="#home">Coleen <span>&amp;</span> Joao</a>
+      <p>Made with love for a day to remember</p>
+    </footer>
+
+    <div class="scroll-progress" id="scroll-progress" role="progressbar" aria-label="Page scroll progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <span class="scroll-progress-bar" id="scroll-progress-bar"></span>
+    </div>
+    <button class="scroll-top-button" id="scroll-top-button" type="button" aria-label="Scroll to top" title="Scroll to top" aria-hidden="true" tabindex="-1">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>
+    </button>
+
+  </body>
+</html>

@@ -9,8 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=23">
-    <script type="module" src="js/main.js?v=19"></script>
+    <link rel="stylesheet" href="styles.css?v=25">
+    <script type="module" src="js/main.js?v=25"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -137,7 +137,6 @@
           </div>
           <div class="venue-grid">
             <article class="venue-card reveal">
-              <span class="venue-number">01</span>
               <p class="eyebrow">The ceremony</p>
               <h3 data-ceremony-venue>Venue to be announced</h3>
               <p class="venue-time" data-ceremony-time>Time to be announced</p>
@@ -145,7 +144,6 @@
               <a class="text-link venue-map" data-ceremony-map hidden target="_blank" rel="noreferrer">Get directions <span aria-hidden="true">↗</span></a>
             </article>
             <article class="venue-card reveal">
-              <span class="venue-number">02</span>
               <p class="eyebrow">The reception</p>
               <h3 data-reception-venue>Venue to be announced</h3>
               <p class="venue-time" data-reception-time>Time to be announced</p>
@@ -243,11 +241,12 @@
       <p>Made with love for a day to remember</p>
     </footer>
 
-    <div class="scroll-progress" id="scroll-progress" role="progressbar" aria-label="Page scroll progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-      <span class="scroll-progress-bar" id="scroll-progress-bar"></span>
-    </div>
     <button class="scroll-top-button" id="scroll-top-button" type="button" aria-label="Scroll to top" title="Scroll to top" aria-hidden="true" tabindex="-1">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>
+      <svg class="scroll-progress-ring" viewBox="0 0 48 48" aria-hidden="true">
+        <circle class="scroll-progress-ring-track" cx="24" cy="24" r="21"/>
+        <circle class="scroll-progress-ring-value" id="scroll-progress-ring-value" cx="24" cy="24" r="21"/>
+      </svg>
+      <svg class="scroll-top-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>
     </button>
 
   </body>

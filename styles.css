@@ -196,7 +196,6 @@ h2 { margin-bottom: 18px; color: var(--deep-slate); font-size: clamp(42px, 5vw, 
 .details-date-card .eyebrow { margin-bottom: 4px; }
 .details-date { margin: 0; color: var(--slate); font-family: var(--serif); font-size: 35px; line-height: 1.1; }
 .details-day { margin: 8px 0 0; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
-.details-date-flower { position: absolute; top: 10px; right: 16px; color: var(--sky-blue); font-size: 22px; }
 .venue-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
 .venue-card { position: relative; min-height: 225px; padding: 30px 34px; border: 1px solid #e1e9ee; background: white; }
 .venue-card .eyebrow { margin-bottom: 12px; }

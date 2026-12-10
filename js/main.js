@@ -68,11 +68,12 @@ function startCountdown() {
   window.setInterval(update, 1000);
 }
 
-function playEnvelopeOpeningSound() {
-  const AudioContextConstructor = window.AudioContext;
+async function playEnvelopeOpeningSound() {
+  const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
   if (!AudioContextConstructor) return;
 
   const audioContext = new AudioContextConstructor();
+  await audioContext.resume();
   const duration = 0.58;
   const buffer = audioContext.createBuffer(1, Math.ceil(audioContext.sampleRate * duration), audioContext.sampleRate);
   const samples = buffer.getChannelData(0);
@@ -160,8 +161,9 @@ function setupEnvelopeOpening() {
   window.addEventListener("hashchange", openForSectionLink);
 
   seal.addEventListener("click", () => {
+    const sound = playEnvelopeOpeningSound();
     open();
-    playEnvelopeOpeningSound();
+    sound.catch((error) => console.error("Could not play the envelope opening sound.", error));
   });
 }
 
@@ -177,6 +179,8 @@ function setupMusicPlayer() {
   const duration = byId("song-duration");
   const volume = byId("song-volume");
   if (!button || !playButton || !audio || !status || !stage || !progress || !currentTime || !duration || !volume) return;
+  let playbackAudioContext = null;
+  let playbackVolume = null;
 
   const formatTime = (seconds) => {
     if (!Number.isFinite(seconds)) return "0:00";
@@ -214,11 +218,41 @@ function setupMusicPlayer() {
     status.textContent = message;
   };
 
+  const ensurePlaybackAudioGraph = () => {
+    const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextConstructor) return false;
+    if (playbackVolume) return true;
+
+    playbackAudioContext = new AudioContextConstructor();
+    const source = playbackAudioContext.createMediaElementSource(audio);
+    playbackVolume = playbackAudioContext.createGain();
+    source.connect(playbackVolume);
+    playbackVolume.connect(playbackAudioContext.destination);
+    playbackVolume.gain.value = Number(volume.value);
+    audio.volume = 1;
+    return true;
+  };
+
+  const setVolume = (level) => {
+    if (ensurePlaybackAudioGraph()) {
+      playbackVolume.gain.value = level;
+      audio.volume = 1;
+    } else {
+      audio.volume = level;
+    }
+  };
+
   audio.volume = Number(volume.value);
   volume.style.setProperty("--range-progress", `${Number(volume.value) * 100}%`);
   volume.addEventListener("input", () => {
-    audio.volume = Number(volume.value);
-    volume.style.setProperty("--range-progress", `${audio.volume * 100}%`);
+    const level = Number(volume.value);
+    try {
+      setVolume(level);
+    } catch (error) {
+      status.textContent = error instanceof Error ? `Volume control unavailable: ${error.message}` : "Volume control unavailable.";
+      return;
+    }
+    volume.style.setProperty("--range-progress", `${level * 100}%`);
   });
 
   progress.addEventListener("input", () => {
@@ -233,6 +267,9 @@ function setupMusicPlayer() {
 
     if (audio.ended) audio.currentTime = 0;
     try {
+      if (ensurePlaybackAudioGraph() && playbackAudioContext.state === "suspended") {
+        await playbackAudioContext.resume();
+      }
       await audio.play();
     } catch (error) {
       updatePlaybackState(false, error instanceof Error ? `Could not play the song: ${error.message}` : "Could not play the song.");
@@ -244,7 +281,7 @@ function setupMusicPlayer() {
 
   audio.addEventListener("play", () => updatePlaybackState(true, ""));
   audio.addEventListener("pause", () => {
-    if (!audio.ended) updatePlaybackState(false, "Paused. Tap play to resume.");
+    if (!audio.ended) updatePlaybackState(false, "");
   });
   audio.addEventListener("ended", () => {
     updatePlaybackState(false, "Song finished. Tap play to listen again.");
@@ -272,18 +309,16 @@ function setupRevealAnimations() {
 }
 
 function setupScrollUtilities() {
-  const progress = byId("scroll-progress");
-  const progressBar = byId("scroll-progress-bar");
   const topButton = byId("scroll-top-button");
-  if (!progress || !progressBar || !topButton) return;
+  const progressRing = byId("scroll-progress-ring-value");
+  if (!topButton || !progressRing) return;
+  const ringCircumference = 2 * Math.PI * 21;
 
   const updateScrollState = () => {
     const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
     const scrollTop = Math.max(window.scrollY, document.documentElement.scrollTop);
     const percentage = scrollableHeight > 0 ? Math.min(100, Math.round((scrollTop / scrollableHeight) * 100)) : 0;
-    progress.setAttribute("aria-valuenow", String(percentage));
-    progressBar.style.transform = `scaleX(${percentage / 100})`;
-    topButton.style.setProperty("--scroll-progress", `${percentage}%`);
+    progressRing.style.strokeDashoffset = String(ringCircumference * (1 - percentage / 100));
 
     const showTopButton = scrollTop > 400 && !document.documentElement.classList.contains("envelope-locked");
     topButton.classList.toggle("is-visible", showTopButton);
